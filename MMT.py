@@ -27,8 +27,11 @@ for stn in stn_Al:
     c.create_text(x_s,y_s+30,text = stn)
     x_s=x_s+d_stn
 startstation=tk.StringVar()
+stopstation=tk.StringVar()
 d_start= tk.OptionMenu(window,startstation,*allstations)
 d_start.place(x=50,y=350)
+d_stop= tk.OptionMenu(window,stopstation,*allstations)
+d_stop.place(x=250,y=350)
 
 
 
