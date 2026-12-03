@@ -33,10 +33,12 @@ d_start.place(x=50,y=350)
 d_stop= tk.OptionMenu(window,stopstation,*allstations)
 d_stop.place(x=250,y=350)
 
+button = tk.Button(window, text = 'Caluculate Fare!')
 
+button.place(x=400,y=350)
 
-
-
+Farelabel=tk.Label(window,text='FARE=',font = ('Helvetica 12 bold'))
+Farelabel.place(x=600,y=350)
 
 
 
