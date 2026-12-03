@@ -2,7 +2,8 @@
 
 import tkinter as tk
 
-
+def Caluculate_Fare:
+    pass
 
 window=tk.Tk()
 window.title('Anime City Metro Map')
