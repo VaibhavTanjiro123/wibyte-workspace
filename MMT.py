@@ -30,11 +30,11 @@ def Caluculate_Fare():
     r1 = tk.Radiobutton(window, text = 'Student', variable = category, value = 1)
     r1.place(x = 200,  y = 400)
     
-    r1 = tk.Radiobutton(window, text = 'Adult', variable = category, value = 2)
-    r1.place(x = 200,  y = 400)
+    r2 = tk.Radiobutton(window, text = 'Adult', variable = category, value = 2)
+    r2.place(x = 250,  y = 400)
     
-    r1 = tk.Radiobutton(window, text = 'Senior Citizen', variable = category, value = 3)
-    r1.place(x = 200,  y = 400)
+    r3 = tk.Radiobutton(window, text = 'Senior Citizen', variable = category, value = 3)
+    r3.place(x = 300,  y = 400)
     Farelabel.configure(text= "FARE = INR" + str(fare)) 
 
 window=tk.Tk()
