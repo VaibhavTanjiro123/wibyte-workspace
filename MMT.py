@@ -1,10 +1,14 @@
-#Kindly Enter Fullscreen in The NoVNC Module(second button on top right)
+#Kindly Enter Fullscreen in The noVNC Module(second button on top right)
 
 import tkinter as tk
 
 def Caluculate_Fare():
-    pass
-
+    start = startstation.get()
+    stop = stopstation.get()
+    startline = stn_Al
+    nstops=abs(startline.index(stop) - startline.index(start))
+    fare = nstops*40
+    Farelabel.configure(text= "FARE = INR" + str(fare)) 
 window=tk.Tk()
 window.title('Anime City Metro Map')
 window.geometry('100x100')
