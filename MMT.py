@@ -5,6 +5,8 @@ import tkinter as tk
 def Caluculate_Fare():
     start = startstation.get()
     stop = stopstation.get()
+    card = MetroCard.get()
+    offpk = OffPeak
     if start in stn_Al:
         startline=stn_Al
     else:
@@ -20,6 +22,9 @@ def Caluculate_Fare():
         nstops = nstops+abs(stopline.index(stop)- stopline.index('Wibyte'))
     fare = nstops*40
     Farelabel.configure(text= "FARE = INR" + str(fare)) 
+    dct = 0
+    dct = dct*card*fare
+    dct = dct*offpk*fare
 window=tk.Tk()
 window.title('Anime City Metro Map')
 window.geometry('100x100')
@@ -65,10 +70,10 @@ d_stop= tk.OptionMenu(window,stopstation,*allstations)
 d_stop.place(x=250,y=350)
 MetroCard = tk.IntVar
 c1= tk.Checkbutton(window, text = 'Metro Card Holder', variable = MetroCard, onvalue = 1, offvalue = 0)
-c1.place(x = 50 , y = 370)
+c1.place(x = 50 , y = 570)
 OffPeak = tk.IntVar
 c2= tk.Checkbutton(window, text = 'Off Peak Hours', variable = OffPeak, onvalue = 1, offvalue = 0)
-c2.place(x = 50 , y = 390)
+c2.place(x = 50 , y = 590)
 button = tk.Button(window, text = 'Caluculate Fare!' ,command = Caluculate_Fare)
 
 button.place(x=400,y=350)
