@@ -31,7 +31,7 @@ for stn in stn_Al:
     c.create_oval(x_s-r_stn,y_s-r_stn,x_s+r_stn,y_s + r_stn, fill = 'DarkOrange')
     c.create_text(x_s,y_s+30,text = stn)
     x_s=x_s+d_stn
-stn_oAl=["Mount Natagumo", "Tsuzumi Mansion", "Mount Fujikasane", "Wano Country", "Enies Lobby", "Impel Down", "Sabaody Archipelago", "Yasohachi Bridge", "Sendai Colony", "Gojo Estate"]
+stn_oAl=["Mount Natagumo", "Tsuzumi Mansion", "Mount Fujikasane", "Wano Country", "Enies Lobby", "Impel Down","Wibyte", "Sabaody Archipelago", "Yasohachi Bridge", "Sendai Colony", "Gojo Estate"]
 x_s = 50
 y_s = 200
 d_stn= 130
