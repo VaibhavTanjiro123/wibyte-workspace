@@ -7,6 +7,7 @@ def Caluculate_Fare():
     stop = stopstation.get()
     card = MetroCard.get()
     offpk = OffPeak.get()
+    agecat = category.get()
     if start in stn_Al:
         startline=stn_Al
     else:
@@ -25,17 +26,14 @@ def Caluculate_Fare():
     dct = 0.1*card*fare
     dct = dct+ 0.5*offpk*(fare-dct)
     fare = fare - dct
-    category = tk.IntVar()
-    category.set(2)
-    r1 = tk.Radiobutton(window, text = 'Student', variable = category, value = 1)
-    r1.place(x = 200,  y = 400)
-    
-    r2 = tk.Radiobutton(window, text = 'Adult', variable = category, value = 2)
-    r2.place(x = 250,  y = 400)
-    
-    r3 = tk.Radiobutton(window, text = 'Senior Citizen', variable = category, value = 3)
-    r3.place(x = 300,  y = 400)
-    Farelabel.configure(text= "FARE = INR" + str(fare)) 
+    if agecat == 1:
+        dct = 0.1*fare
+    elif agecat == 2:
+        dct = 0
+    elif agecat==3:
+        dct = 0.15*fare
+    fare = fare - dct
+    Farelabel.configure(text= "FARE = INR" + str(round(fare,2)))
 
 window=tk.Tk()
 window.title('Anime City Metro Map')
@@ -86,6 +84,16 @@ c1.place(x = 50 , y = 570)
 OffPeak = tk.IntVar()
 c2= tk.Checkbutton(window, text = 'Off Peak Hours', variable = OffPeak, onvalue = 1, offvalue = 0)
 c2.place(x = 50 , y = 590)
+category = tk.IntVar()
+    category.set(2)
+    r1 = tk.Radiobutton(window, text = 'Student', variable = category, value = 1)
+    r1.place(x = 200,  y = 400)
+    
+    r2 = tk.Radiobutton(window, text = 'Adult', variable = category, value = 2)
+    r2.place(x = 250,  y = 400)
+    
+    r3 = tk.Radiobutton(window, text = 'Senior Citizen', variable = category, value = 3)
+    r3.place(x = 300,  y = 400)
 button = tk.Button(window, text = 'Caluculate Fare!' ,command = Caluculate_Fare)
 
 button.place(x=400,y=350)
