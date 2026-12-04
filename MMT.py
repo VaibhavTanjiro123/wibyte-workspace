@@ -5,7 +5,16 @@ import tkinter as tk
 def Caluculate_Fare():
     start = startstation.get()
     stop = stopstation.get()
-    startline = stn_Al
+    if startline in stn_Al:
+        startline=stn_Al
+    else:
+        startline = stn_oAl
+    if stopline in stn_Al:
+        stopline=stn_Al
+    else:
+        stopline = stn_oAl
+    
+    startline = stn_Al+stn_oAl
     nstops=abs(startline.index(stop) - startline.index(start))
     fare = nstops*40
     Farelabel.configure(text= "FARE = INR" + str(fare)) 
@@ -22,7 +31,7 @@ x_s = 50
 y_s = 200
 d_stn= 130
 r_stn=6
-allstations = stn_Al
+#allstations = stn_Al
 #for loop for line
 for stn in stn_Al:
     # line and stn name
@@ -31,21 +40,21 @@ for stn in stn_Al:
     c.create_oval(x_s-r_stn,y_s-r_stn,x_s+r_stn,y_s + r_stn, fill = 'DarkOrange')
     c.create_text(x_s,y_s+30,text = stn)
     x_s=x_s+d_stn
-stn_oAl=["Mount Natagumo", "Tsuzumi Mansion", "Mount Fujikasane", "Wano Country", "Enies Lobby", "Impel Down","Wibyte", "Sabaody Archipelago", "Yasohachi Bridge", "Sendai Colony", "Gojo Estate"]
-x_s = 50
-y_s = 200
-d_stn= 130
+stn_oAl=["Mount Natagumo", "Tsuzumi Mansion","Wibyte", "Mount Fujikasane", "Wano Country", "Enies Lobby","Impel Down", "Sabaody Archipelago", "Yasohachi Bridge", "Sendai Colony", "Gojo Estate"]
+x_s = 690
+y_s = 40
+d_stn= 80
 r_stn=6
-allstations = stn_Al
+allstations = stn_Al + stn_oAl
 #for loop for line
-for stn in stn_Al:
+for stn in stn_oAl:
     # line and stn name
-    if stn != stn_Al[-1]:
-        c.create_line(x_s,y_s,x_s+d_stn,y_s,fill = 'DarkOrange')
-    c.create_oval(x_s-r_stn,y_s-r_stn,x_s+r_stn,y_s + r_stn, fill = 'DarkOrange')
-    c.create_text(x_s,y_s+30,text = stn)
-    x_s=x_s+d_stn
-
+    if stn != stn_oAl[-1]:
+        c.create_line(x_s,y_s,x_s,y_s+d_stn,fill = 'blue')
+    c.create_oval(x_s-r_stn,y_s-r_stn,x_s+r_stn,y_s + r_stn, fill = 'blue')
+    c.create_text(x_s+70,y_s,text = stn)
+    y_s=y_s+d_stn
+allstations.remove('Wibyte')
 startstation=tk.StringVar()
 stopstation=tk.StringVar()
 d_start= tk.OptionMenu(window,startstation,*allstations)
@@ -58,7 +67,7 @@ button = tk.Button(window, text = 'Caluculate Fare!' ,command = Caluculate_Fare)
 button.place(x=400,y=350)
 
 Farelabel=tk.Label(window,text='FARE=',font = ('Helvetica 12 bold'))
-Farelabel.place(x=600,y=350)
+Farelabel.place(x=550,y=350)
 
 
 
