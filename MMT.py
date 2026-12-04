@@ -1,4 +1,4 @@
-#Kindly Enter Fullscreen in The noVNC Module(second button on top right)
+#Kindly Enter Fullscreen in The noVNC(GUI) Module(second button on top right)
 
 import tkinter as tk
 
