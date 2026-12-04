@@ -38,7 +38,7 @@ d_start.place(x=50,y=350)
 d_stop= tk.OptionMenu(window,stopstation,*allstations)
 d_stop.place(x=250,y=350)
 
-button = tk.Button(window, text = 'Caluculate Fare!')
+button = tk.Button(window, text = 'Caluculate Fare!' command = Caluculate_Fare)
 
 button.place(x=400,y=350)
 
