@@ -2,7 +2,7 @@
 
 import tkinter as tk
 
-def Caluculate_Fare:
+def Caluculate_Fare():
     pass
 
 window=tk.Tk()
