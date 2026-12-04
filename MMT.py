@@ -16,7 +16,8 @@ def Caluculate_Fare():
     if startline is stopline:
         nstops=abs(startline.index(stop) - startline.index(start))
     else:
-        
+        nstops = abs(startline.index('Wibyte')-startline.index(start))
+        nstops = nstops+abs(stopline.index(stop)- stopline.index('Wibyte'))
     fare = nstops*40
     Farelabel.configure(text= "FARE = INR" + str(fare)) 
 window=tk.Tk()
@@ -62,7 +63,12 @@ d_start= tk.OptionMenu(window,startstation,*allstations)
 d_start.place(x=50,y=350)
 d_stop= tk.OptionMenu(window,stopstation,*allstations)
 d_stop.place(x=250,y=350)
-
+MetroCard = tk.IntVar
+c1= tk.Checkbutton(window, text = 'Metro Card Holder', variable = MetroCard, onvalue = 1, offvalue = 0)
+c1.place(x = 50 , y = 370)
+OffPeak = tk.IntVar
+c2= tk.Checkbutton(window, text = 'Off Peak Hours', variable = OffPeak, onvalue = 1, offvalue = 0)
+c2.place(x = 50 , y = 390)
 button = tk.Button(window, text = 'Caluculate Fare!' ,command = Caluculate_Fare)
 
 button.place(x=400,y=350)
