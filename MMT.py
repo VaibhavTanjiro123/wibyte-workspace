@@ -25,6 +25,8 @@ def Caluculate_Fare():
     dct = 0.1*card*fare
     dct = dct+ 0.5*offpk*(fare-dct)
     fare = fare - dct
+    category = tk.IntVar()
+    category.
     Farelabel.configure(text= "FARE = INR" + str(fare)) 
 
 window=tk.Tk()
