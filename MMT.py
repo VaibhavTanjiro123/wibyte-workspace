@@ -21,11 +21,12 @@ def Caluculate_Fare():
         nstops = abs(startline.index('Wibyte')-startline.index(start))
         nstops = nstops+abs(stopline.index(stop)- stopline.index('Wibyte'))
     fare = nstops*40
-    Farelabel.configure(text= "FARE = INR" + str(fare)) 
     dct = 0
     dct = 0.1*card*fare
     dct = dct+ 0.5*offpk*(fare-dct)
     fare = fare - dct
+    Farelabel.configure(text= "FARE = INR" + str(fare)) 
+
 window=tk.Tk()
 window.title('Anime City Metro Map')
 window.geometry('100x100')
