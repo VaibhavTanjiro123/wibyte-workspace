@@ -5,17 +5,18 @@ import tkinter as tk
 def Caluculate_Fare():
     start = startstation.get()
     stop = stopstation.get()
-    if startline in stn_Al:
+    if start in stn_Al:
         startline=stn_Al
     else:
         startline = stn_oAl
-    if stopline in stn_Al:
+    if stop in stn_Al:
         stopline=stn_Al
     else:
         stopline = stn_oAl
-    
-    startline = stn_Al+stn_oAl
-    nstops=abs(startline.index(stop) - startline.index(start))
+    if startline is stopline:
+        nstops=abs(startline.index(stop) - startline.index(start))
+    else:
+        
     fare = nstops*40
     Farelabel.configure(text= "FARE = INR" + str(fare)) 
 window=tk.Tk()
