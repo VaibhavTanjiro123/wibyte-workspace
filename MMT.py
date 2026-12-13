@@ -11,11 +11,11 @@ def Caluculate_Fare():
     if start in stn_Al:
         startline=stn_Al
     else:
-        startline = stn_oAl
+        startline = stn_HPl
     if stop in stn_Al:
         stopline=stn_Al
     else:
-        stopline = stn_oAl
+        stopline = stn_HPl
     if startline is stopline:
         nstops=abs(startline.index(stop) - startline.index(start))
     else:
@@ -57,19 +57,19 @@ for stn in stn_Al:
     c.create_oval(x_s-r_stn,y_s-r_stn,x_s+r_stn,y_s + r_stn, fill = 'DarkOrange')
     c.create_text(x_s,y_s+30,text = stn)
     x_s=x_s+d_stn
-stn_oAl=["Mount Natagumo", "Tsuzumi Mansion","Wibyte", "Mount Fujikasane", "Wano Country", "Enies Lobby","Impel Down", "Sabaody Archipelago", "Yasohachi Bridge", "Sendai Colony", "Gojo Estate"]
+stn_HPl=["The Great Hall", "The Room of Requirement", "Wibyte", "The Chamber of Secrets", "The Astronomy Tower", "Diagon Alley", "Hogsmeade", "The Ministry of Magic", "12 Grimmauld Place", "Weasleys' Wizard Wheezes"]
 x_s = 690
 y_s = 40
 d_stn= 80
 r_stn=6
-allstations = stn_Al + stn_oAl
+allstations = stn_Al + stn_HPl
 #for loop for line
-for stn in stn_oAl:
+for stn in stn_HPl:
     # line and stn name
-    if stn != stn_oAl[-1]:
+    if stn != stn_HPl[-1]:
         c.create_line(x_s,y_s,x_s,y_s+d_stn,fill = 'blue')
     c.create_oval(x_s-r_stn,y_s-r_stn,x_s+r_stn,y_s + r_stn, fill = 'blue')
-    c.create_text(x_s+70,y_s,text = stn)
+    c.create_text(x_s+100,y_s,text = stn)
     y_s=y_s+d_stn
 allstations.remove('Wibyte')
 startstation=tk.StringVar()
