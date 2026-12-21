@@ -142,7 +142,7 @@ while not Game_over:
         t.ht()
         for s in segments:
             s.ht()
-            s.ht()
+            foods.ht()
         repo.clear()
         repo.write('POISON!!!',align='Center',font=('Courier',24,'normal'))
     if len(segments)>0:
