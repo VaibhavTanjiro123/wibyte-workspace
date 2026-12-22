@@ -109,7 +109,7 @@ while not Game_over:
     if len(exp_order) > 0:
         for kk in range(n_foods):
             if kk == exp_order[0]:
-                list_foods[kk].color('purple')
+                list_foods[kk].color('white')
     if initial:
         time.sleep(5)
         initial=False
