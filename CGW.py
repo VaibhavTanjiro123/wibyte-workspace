@@ -90,7 +90,6 @@ while not gameover:
     print(discpil)
     print('Player Cards:',len(pc),'Comp Cards:',len(cc),'Table Cards:',len(tablecards))
 if pw>cw:
-    
     print('PLAYER WON!!!')
 elif cw>pw:
     print('COMPUTER WON!!!')
