@@ -24,7 +24,7 @@ def Caluculate_Fare():
     fare = nstops*40
     dct = 0
     dct = 0.1*card*fare
-    dct = dct+ 0.5*offpk*(fare-dct)
+    dct = dct+ 0.05*offpk*(fare-dct)
     fare = fare - dct
     if agecat == 1:
         dct = 0.1*fare
