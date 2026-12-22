@@ -47,7 +47,6 @@ nn=turtle.Turtle()
 nn.penup()
 nn.speed(0)
 nn.st()
-#exp_order=nn_order
 for pos in food_pos:
     nn.goto(pos[0]+10,pos[1]+10)
     nn.write(str(food_pos.index(pos)))
@@ -63,7 +62,7 @@ for kk in range(n_foods):
     food.penup()
     food.speed(0)
     food.shape('square')
-    food.color('blue')
+    food.color('black')
     food.goto(random.randint(-200,200),random.randint(-200,200))
     food_pos.append(food.pos())
     list_foods.append(food)
